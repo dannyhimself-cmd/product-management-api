@@ -4,6 +4,11 @@ function validateDatabaseOptions() {
     const username = process.env.DB_USERNAME;
     const password = process.env.DB_PASSWORD;
     const database = process.env.DB_DATABASE;
+    console.log({
+    DB_HOST_EXISTS: Boolean(process.env.DB_HOST),
+    NODE_ENV: process.env.NODE_ENV,
+    DB_PORT_EXISTS: Boolean(process.env.DB_PORT),
+    });
     if (!host) throw new Error('Host must not empty')
     if (!username) throw new Error('User must not empty')
     if (!Number.isInteger(port) || port < 1 || port > 65535) throw new Error('Invalid port')
