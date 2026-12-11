@@ -4,10 +4,10 @@ function validateDatabaseOptions() {
     const username = process.env.DB_USERNAME;
     const password = process.env.DB_PASSWORD;
     const database = process.env.DB_DATABASE;
-    console.log({
-    DB_HOST_EXISTS: Boolean(process.env.DB_HOST),
-    NODE_ENV: process.env.NODE_ENV,
-    DB_PORT_EXISTS: Boolean(process.env.DB_PORT),
+    console.log('[DB CONFIG CHECK]', {
+    hasHost: Boolean(process.env.DB_HOST),
+    hostLength: process.env.DB_HOST?.length ?? 0,
+    nodeEnv: process.env.NODE_ENV,
     });
     if (!host) throw new Error('Host must not empty')
     if (!username) throw new Error('User must not empty')
