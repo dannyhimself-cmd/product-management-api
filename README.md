@@ -14,6 +14,7 @@ A RESTful product management API built with **NestJS**, **TypeScript**, **TypeOR
 - TypeORM migrations with automatic schema synchronization disabled.
 - Environment-based configuration.
 - Interactive API documentation with Swagger.
+- Deployed API and MySQL database on Railway.
 
 ## Tech Stack
 
@@ -27,6 +28,7 @@ A RESTful product management API built with **NestJS**, **TypeScript**, **TypeOR
 | Validation | class-validator, class-transformer |
 | API documentation | Swagger / OpenAPI |
 | Testing tools | Vitest, Supertest |
+| Deployment | Railway |
 
 ## Architecture
 
@@ -315,6 +317,18 @@ NODE_ENV=production npm run start:prod
 ```
 
 The production server runs the compiled application from `dist/`.
+
+## Deployment
+
+The application is deployed on **Railway**, with the NestJS API and MySQL database running as separate services.
+
+- Database connection settings are provided through Railway environment variables.
+- The production database schema is managed with TypeORM migrations.
+- Automatic schema synchronization remains disabled (`synchronize: false`).
+- The deployed API has been verified to start successfully, connect to MySQL, and serve the product endpoints.
+- Product creation, retrieval, update, deletion, and list pagination responses were tested against the deployed API.
+
+Set the required database environment variables in the API service using Railway's variable references to the MySQL service. Never commit production credentials or copy private database credentials into this README.
 
 ## License
 
